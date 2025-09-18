@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e9e9e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: #f7f7f7;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border: 1px solid #ccc;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .inputs {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .inputs input {
+            width: 48%;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons button {
+            padding: 12px;
+            font-size: 14px;
+            color: white;
+            border: 1px solid #2c5b8c;
+            border-radius: 5px;
+            cursor: pointer;
+            background: linear-gradient(to bottom, #4a90e2, #357ebd);
+            transition: background-color 0.2s;
+        }
+
+        .buttons button:hover {
+            background: linear-gradient(to bottom, #357ebd, #4a90e2);
+        }
+
+        .result-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #result {
+            flex-grow: 1;
+            margin-right: 10px;
+            padding: 12px;
+            font-size: 16px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            background-color: #fff;
+            color: #333;
+        }
+
+        #clear-btn {
+            padding: 12px 25px;
+            font-size: 16px;
+            color: white;
+            border: 1px solid #a03c3c;
+            border-radius: 5px;
+            cursor: pointer;
+            background: linear-gradient(to bottom, #d04b4b, #b43b3b);
+        }
+
+        #clear-btn:hover {
+             background: linear-gradient(to bottom, #b43b3b, #d04b4b);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Simple calculator</h1>
+        
+        <div class="inputs">
+            <input type="number" id="num1" placeholder="NUMBER e.g. 1337">
+            <input type="number" id="num2" placeholder="NUMBER e.g. 2108">
+        </div>
+        
+        <div class="buttons">
+            <button onclick="performOperation('add')">+ Add</button>
+            <button onclick="performOperation('subtract')">- Subtract</button>
+            <button onclick="performOperation('divide')">/ Divide</button>
+            <button onclick="performOperation('multiply')">* Multiply</button>
+        </div>
+        
+        <div class="result-section">
+            <input type="text" id="result" placeholder="Result" readonly>
+            <button id="clear-btn" onclick="clearFields()">Clear</button>
+        </div>
+    </div>
+
+    <script>
+        function performOperation(operation) {
+            // 1. Get elements and parse input values to numbers
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const resultField = document.getElementById('result');
+
+            // 2. Check if the inputs are valid numbers
+            if (isNaN(num1) || isNaN(num2)) {
+                resultField.value = 'Error: Invalid input';
+                return;
+            }
+
+            let result;
+
+            // 3. Use a switch statement to perform the correct operation
+            switch (operation) {
+                case 'add':
+                    result = num1 + num2;
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    break;
+                case 'divide':
+                    // Handle the "division by zero" edge case
+                    if (num2 === 0) {
+                        resultField.value = "Error: Cannot divide by zero";
+                        return;
+                    }
+                    result = num1 / num2;
+                    break;
+                default:
+                    resultField.value = "Error: Unknown operation";
+                    return;
+            }
+
+            // 4. Display the result
+            // The toFixed(4) method can be used for cleaner decimal results
+            resultField.value = 'Result: ' + parseFloat(result.toFixed(4));
+        }
+
+        // Function to clear all input and result fields
+        function clearFields() {
+            document.getElementById('num1').value = '';
+            document.getElementById('num2').value = '';
+            document.getElementById('result').value = '';
+        }
+    </script>
+
+</body>
+</html>
